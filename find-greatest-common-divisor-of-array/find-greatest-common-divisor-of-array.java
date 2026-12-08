@@ -1,15 +1,20 @@
 class Solution {
     public int findGCD(int[] nums) {
-        int n=nums.length;
-        Arrays.sort(nums);
-        int min = nums[0];
-        int max = nums[n-1];
-        int c=1;
-        for(int i=1;i<=max;i++){
-            if(min%i==0 && max%i==0){
-                if(c<i) c=i;
-            }
+        int min=Integer.MAX_VALUE;
+        int max=Integer.MIN_VALUE;
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]<min) min=nums[i];
+            if(nums[i]>max) max=nums[i]; 
         }
-        return c;
+        int g=gcd(min,max);
+        return g;
+    }
+    public int gcd(int a,int b){
+        while (b != 0) {
+            int temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
     }
 }
